@@ -1,0 +1,23 @@
+# Goal
+moveit_msgs/RobotTrajectory trajectory
+
+# Optional caller-provided id; server generates one when empty.
+string execution_id
+
+bool start_paused
+int8 initial_direction
+float32 initial_speed_scale
+float32 done_error_tolerance
+float32 done_velocity_tolerance
+
+---
+# Result
+bool success
+string status
+string execution_id
+float32 final_progress
+float64 terminal_error_norm
+
+---
+# Feedback
+lxv_bringup/TrajectoryPlaybackState state

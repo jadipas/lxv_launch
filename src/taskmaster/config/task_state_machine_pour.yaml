@@ -1,0 +1,28 @@
+task_state_machine:
+  ros__parameters:
+    phase_sequence: ["PRE_GRASP", "GRASP", "LIFT", "MOVE_REACH", "PRE_POUR", "POUR", "RESET_POUR", "MOVE_BACK", "PLACE", "RECOVER"]
+    homing_phase_name: "HOMING"
+    resume_phase: "MOVE_REACH"
+    # Keep gripper orientation fixed from PRE_GRASP through PRE_POUR (fr3_link0 -> fr3_hand tf2_echo sample).
+    phase_targets.PRE_GRASP: [0.431, -0.469, 0.305, 0.894, 0.008, 0.441, 0.079]
+    phase_targets.GRASP: [0.508, -0.451, 0.205, 0.894, 0.008, 0.441, 0.079]
+    phase_targets.LIFT: [0.508, -0.451, 0.505, 0.894, 0.008, 0.441, 0.079]
+    phase_targets.MOVE_REACH: [0.597, 0.017, 0.505, 0.894, 0.008, 0.441, 0.079]
+    phase_targets.PRE_POUR: [0.597, 0.017, 0.356, 0.894, 0.008, 0.441, 0.079]
+    phase_joint_target_names.PRE_POUR: [fr3_joint1, fr3_joint2, fr3_joint3, fr3_joint4, fr3_joint5, fr3_joint6, fr3_joint7]
+    phase_joint_targets.PRE_POUR: [1.3001059293746948, 0.7755486965179443, -1.559390902519226, -1.8881531953811646, -1.7837551832199097, 3.6423428058624268, 3.0465152263641357]
+    # End-pour pose from tf2_echo sample (fr3_link0 -> fr3_hand): p=[0.623, 0.042, 0.369], q=[0.167, 0.852, -0.012, 0.495].
+    phase_targets.POUR: [0.623, 0.042, 0.369, 0.167, 0.852, -0.012, 0.495]
+    phase_targets.RESET_POUR: [0.597, 0.017, 0.356, 0.894, 0.008, 0.441, 0.079]
+    phase_joint_target_names.RESET_POUR: [fr3_joint1, fr3_joint2, fr3_joint3, fr3_joint4, fr3_joint5, fr3_joint6, fr3_joint7]
+    phase_joint_targets.RESET_POUR: [1.3001059293746948, 0.7755486965179443, -1.559390902519226, -1.8881531953811646, -1.7837551832199097, 3.6423428058624268, 3.0465152263641357]
+    phase_targets.MOVE_BACK: [0.508, -0.451, 0.505, 0.869, 0.171, 0.454,  -0.092]
+    phase_targets.PLACE: [0.508, -0.451, 0.205, 0.894, 0.008, 0.441, 0.079]
+    phase_targets.RECOVER: [0.431, -0.469, 0.305,  0.881, 0.151, 0.442,  -0.075]
+
+    # Optional per-phase motion profile overrides (empty => executor defaults to OMPL).
+    phase_motion_modes.POUR: "cartesian"
+    phase_cartesian_max_step.POUR: 0.004
+    phase_cartesian_min_fraction.POUR: 0.98
+    phase_velocity_scaling.POUR: 0.12
+    phase_acceleration_scaling.POUR: 0.12

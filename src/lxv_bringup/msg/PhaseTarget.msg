@@ -1,0 +1,10 @@
+string phase
+geometry_msgs/PoseStamped target
+string motion_mode
+float64 cartesian_max_step
+float64 cartesian_jump_threshold
+float64 cartesian_min_fraction
+float64 velocity_scaling
+float64 acceleration_scaling
+string[] joint_names
+float64[] joint_positions

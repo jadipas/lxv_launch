@@ -1,0 +1,10 @@
+task_state_machine:
+  ros__parameters:
+    phase_sequence: ["PRE_GRASP", "GRASP", "LIFT", "MOVE_REACH", "PLACE"]
+    homing_phase_name: "HOMING"
+    resume_phase: "MOVE_REACH"
+    phase_targets.PRE_GRASP: [0.40, -0.20, 0.35, 1.0, 0.0, 0.0, 0.0]
+    phase_targets.GRASP: [0.40, -0.20, 0.30, 1.0, 0.0, 0.0, 0.0]
+    phase_targets.LIFT: [0.40, -0.20, 0.45, 1.0, 0.0, 0.0, 0.0]
+    phase_targets.MOVE_REACH: [0.55, 0.10, 0.45, 1.0, 0.0, 0.0, 0.0]
+    phase_targets.PLACE: [0.55, 0.10, 0.40, 1.0, 0.0, 0.0, 0.0]

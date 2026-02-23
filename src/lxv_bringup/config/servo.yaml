@@ -1,0 +1,55 @@
+###############################################
+# MoveIt Servo parameters for lxv_bringup package
+###############################################
+
+# Properties of outgoing commands
+publish_period: 0.01  # [s] Nominal publish rate
+max_expected_latency: 0.1  # [s] Max delay between command and execution
+
+# Interpret incoming Twist/JointJog values as physical velocities:
+# - linear components in m/s
+# - angular and joint components in rad/s
+command_in_type: "speed_units"
+scale:
+  # In speed_units mode, linear/rotational are max Cartesian velocity limits.
+  # Keep these above robot_command_node defaults to avoid unintended throttling.
+  linear: 0.2        # m/s
+  rotational: 0.8    # rad/s
+  # Used only for unitless joint commands; kept as a sane fallback.
+  joint: 0.5         # rad/s (for revolute joints)
+
+# Output command type
+command_out_type: trajectory_msgs/JointTrajectory
+publish_joint_positions: true
+publish_joint_velocities: true
+publish_joint_accelerations: false
+
+# Smoothing
+use_smoothing: true
+smoothing_filter_plugin_name: "online_signal_smoothing::AccelerationLimitedPlugin"
+
+# Planning scene monitor
+is_primary_planning_scene_monitor: false
+check_octomap_collisions: false
+
+# MoveIt properties (overridden in launch)
+move_group_name: fr3_arm
+
+# Singularity / joint limits
+lower_singularity_threshold: 10.0
+hard_stop_singularity_threshold: 30.0
+leaving_singularity_threshold_multiplier: 2.0
+joint_limit_margins: [0.05]
+
+# Topics (overridden in launch where needed)
+cartesian_command_in_topic: ~/delta_twist_cmds
+joint_command_in_topic: ~/delta_joint_cmds
+joint_topic: /joint_states
+status_topic: ~/status
+command_out_topic: /fr3_arm_controller/joint_trajectory
+
+# Collision checking
+check_collisions: true
+collision_check_rate: 10.0
+self_collision_proximity_threshold: 0.01
+scene_collision_proximity_threshold: 0.02

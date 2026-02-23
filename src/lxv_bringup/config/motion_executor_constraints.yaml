@@ -1,0 +1,32 @@
+motion_executor:
+  ros__parameters:
+    apply_workspace_limits: true
+    workspace_x_min: -0.60
+    workspace_x_max: 0.60
+    # Y is intentionally wide; joint-limit avoidance handles posture near limits.
+    workspace_y_min: -2.00
+    workspace_y_max: 2.00
+    workspace_z_min: 0.04
+    workspace_z_max: 2.00
+
+    apply_joint_limit_avoidance: true
+    # Margin in radians kept away from URDF joint limits.
+    joint_limit_margin: 0.16
+    joint_limit_weight: 1.0
+
+    planning_pipeline_id: ompl
+    planner_id: RRTConnectkConfigDefault
+    use_approximate_joint_target: true
+    use_named_target_for_homing: true
+    homing_phase_name: HOMING
+    homing_named_target: ready
+
+    # Goal tolerances for tighter phase endpoints.
+    goal_joint_tolerance: 0.01
+    goal_position_tolerance: 0.01
+    goal_orientation_tolerance: 0.05
+
+    # Defaults used when a phase requests motion_mode='cartesian'.
+    cartesian_default_max_step: 0.01
+    cartesian_default_jump_threshold: 0.0
+    cartesian_default_min_fraction: 0.95
